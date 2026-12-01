@@ -32,7 +32,7 @@ React bundle  SQLite + selected poster files
 
 `selectors.display_state()` is the single priority resolver. It chooses active playback observed
 within the 30-second grace window, then the nearest future movie night, then a shuffled image
-from the active collection, then setup state. HTTP polling serializes that Pydantic model.
+from the active collection, then the idle clock (`setup` mode). HTTP polling serializes that Pydantic model.
 
 ## Search and saved presentation state
 
@@ -67,6 +67,12 @@ The display uses conservative flex/grid CSS, JPEG posters, an uncropped `object-
 and Vite's legacy bundle with polyfills. Rotation occurs around a virtual canvas whose dimensions are
 swapped at 90 degrees and 270 degrees. Physical-device testing remains required because LG browser
 generations vary.
+
+## Samsung Tizen
+
+The [Tizen launcher](../development/samsung-tv.md) opens `/display` full-screen from Samsung Apps.
+The launcher is generated for one Frame server origin on the LAN. The display page and its polling
+then run from that origin, so server and display updates use the regular deployment workflow.
 
 ## Security and media
 

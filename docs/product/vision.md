@@ -9,7 +9,7 @@ Frame turns a vertically mounted television into a calm household gallery and an
 
 ## Product rules
 
-Playback always wins. Playing, paused, scan-forward, and scan-reverse states display `Now Playing`; a connection loss preserves that state for 30 seconds. The next unarchived movie night follows, then the no-repeat poster rotation, then setup guidance.
+Playback always wins. Playing, scan-forward, and scan-reverse states display `Now Playing`, and paused displays `Intermission`; a connection loss preserves that state for 30 seconds. The next unarchived movie night follows, then the no-repeat poster rotation, then a clock.
 
 Movie-night dates are local calendar values in the configured timezone. Events may use any date, with a next-Friday shortcut. Today is `Tonight`, tomorrow is `Tomorrow Night`, dates later in the coming week use `Coming <weekday>`, and anything a week or more away is `Coming Soon` (a bare weekday would be ambiguous).
 

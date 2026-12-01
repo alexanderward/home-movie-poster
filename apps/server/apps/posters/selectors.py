@@ -164,7 +164,7 @@ def _now_playing(config: ApplicationSettings, now: datetime) -> DisplayState | N
             position = min(position, snapshot.duration_seconds)
     return DisplayState(
         mode="now_playing",
-        headline="Paused" if snapshot.play_status == "paused" else "Now Playing",
+        headline="Intermission" if snapshot.play_status == "paused" else "Now Playing",
         title=snapshot.title,
         poster_url=f"/media/{snapshot.poster_path}" if snapshot.poster_path else None,
         playback_status=snapshot.play_status,

@@ -17,7 +17,8 @@ No development container is used.
 4. Run `make start` for the complete Docker stack.
 5. Open `http://localhost/admin` on a phone-sized browser and `http://localhost/display` for the television.
 
-On Windows, set `KALEIDESCAPE_MANUAL_HOST` when Docker Desktop cannot receive multicast discovery. For fully native development, run `make web`, `make client`, and `make monitor` together so they share the local SQLite and media paths from `.env`.
+On Windows, set `KALEIDESCAPE_MANUAL_HOST` when Docker Desktop cannot receive multicast discovery.
+For editing with live reload, see [Live development](#live-development).
 
 ## Start Frame automatically on Windows
 
@@ -40,9 +41,21 @@ Run the script without `-Install` to start Frame immediately and see the Make ou
 Docker wait. The latest startup status is in `.data/windows-startup.log`. You can remove the task
 with `Unregister-ScheduledTask -TaskName 'Frame - Start at sign-in'`.
 
-## Development split
+## Docker builds
 
-Use `make web` for Django on port 8001 and `make client` for Vite on 5173. Vite proxies API and media paths to Django. Both native processes use the local SQLite and media paths from `.env`.
+`make start` runs the built Docker Compose stack on port 80 by default. The Docker image build
+runs `pnpm build`, bundles the resulting UI with Django, and runs Django with reload disabled.
+Local edits reach this stack after an image rebuild and container recreation. A plain Docker restart
+reuses the existing image. An open `/display` page checks for a newly deployed bundle every 30 seconds.
+Agents follow the [local Docker handoff](../agents/README.md#local-docker-handoff) before completing edits.
+
+## Live development
+
+Run `make web` for Django on port 8001 and `make client` for Vite on port 5173 in separate
+terminals. Open `http://localhost:5173/admin` or `http://localhost:5173/display` for live UI
+updates as you save files. Vite proxies API and media requests to Django, which reloads when
+Python files change. Run `make monitor` as well when you need live player updates. The native
+Django and monitor processes share the local SQLite and media paths from `.env`.
 
 ## Verification
 

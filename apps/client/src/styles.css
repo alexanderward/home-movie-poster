@@ -34,6 +34,10 @@ img { display: block; }
 .display-shell.rotation-90 .display-canvas,.display-shell.rotation-270 .display-canvas { width: 100vh; height: 100vw; }
 .display-shell.rotation-90 .display-canvas { transform: translate(-50%,-50%) rotate(90deg); }
 .display-shell.rotation-270 .display-canvas { transform: translate(-50%,-50%) rotate(270deg); }
+.offline-canvas { display: flex; align-items: center; justify-content: center; }
+.display-offline { padding: 0 8%; text-align: center; }
+.display-offline h1 { margin: 0; color: var(--ivory); font: 400 2.5rem/1 "Bebas Neue",Impact,sans-serif; font-size: clamp(2.5rem, 9cqw, 6rem); letter-spacing: .12em; }
+.display-offline p { margin: .85em 0 0; color: var(--muted); font-size: 1rem; font-size: clamp(1rem, 3cqw, 1.75rem); }
 /* A landscape screen without rotation previews the portrait canvas, pillarboxed. */
 @media (orientation: landscape) {
   .display-shell.rotation-0 .display-canvas { width: calc(100vh * 9 / 16); }
@@ -78,22 +82,31 @@ img { display: block; }
   .slide { animation-duration: .01s; }
   .poster-frame img,.marquee-title,.live-dot,.billing-line { animation: none; }
 }
-.display-brand { display: flex; align-items: center; gap: 11px; color: rgba(246,243,237,.72); font-size: 1.6cqw; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; }
-.display-brand .brand-mark { width: 4cqw; height: 4cqw; border-radius: 1cqw; font-size: 2cqw; }
+/* House clock: with nothing on the bill, an art deco one-sheet fills the poster's frame. Sizes inside the card use the
+   card's own width, so the art and type scale together. */
+.clock-card { position: relative; container-type: inline-size; width: min(100cqw,100cqh * 2 / 3); aspect-ratio: 2/3; animation: clock-in 2.4s cubic-bezier(.16,1,.3,1) both, clock-drift 900s 2.4s ease-in-out infinite; }
+.house-clock .marquee { animation: clock-drift 900s ease-in-out infinite; }
+.clock-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.deco-line { fill: none; stroke: rgba(226,184,105,.72); stroke-width: .55; }
+.deco-line.faint { stroke: rgba(226,184,105,.32); stroke-width: .4; }
+.deco-ray { stroke: rgba(226,184,105,.2); stroke-width: .5; }
+.deco-ray.faint { stroke: rgba(226,184,105,.08); stroke-width: .35; }
+.deco-sun { fill: rgba(226,184,105,.14); stroke: rgba(226,184,105,.72); stroke-width: .55; }
+.deco-floor { fill: #000; }
+.deco-gem { fill: var(--gold); }
+.clock-face { position: absolute; top: 30%; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* The period hangs off the digits' right edge so the digits themselves stay on the center axis. */
+.clock-time { position: relative; margin: 0; color: var(--ivory); font: 400 34cqw/.8 var(--display); letter-spacing: .02em; animation: band-in .9s cubic-bezier(.16,1,.3,1) both; }
+.clock-time small { position: absolute; top: .06em; left: 100%; margin-left: 1.6cqw; color: var(--gold); font-size: 7.5cqw; letter-spacing: .08em; }
+.clock-rule { width: 44cqw; margin: 6cqw 0 5cqw; display: flex; align-items: center; gap: 2.4cqw; }
+.clock-rule::before,.clock-rule::after { content: ""; flex: 1; height: .3cqw; background: rgba(226,184,105,.55); }
+.clock-rule i { width: 1.6cqw; height: 1.6cqw; background: var(--gold); transform: rotate(45deg); }
+.clock-date { margin: 0; padding-left: .3em; color: rgba(246,243,237,.72); font: 500 4.2cqw/1 var(--text); letter-spacing: .3em; text-transform: uppercase; }
+@keyframes clock-in { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+/* A few pixels of travel over fifteen minutes: invisible to the eye, enough to keep a static screen from burning in. */
+@keyframes clock-drift { 0%,100% { transform: none; } 25% { transform: translate(.7cqw,-.5cqw); } 50% { transform: translate(0,.6cqw); } 75% { transform: translate(-.7cqw,-.3cqw); } }
+@media (prefers-reduced-motion: reduce) { .clock-card,.house-clock .marquee,.clock-time { animation: none; } }
 .preview-badge { position: absolute; z-index: 4; top: 2vh; left: 50%; transform: translateX(-50%); margin: 0; padding: .45em 1em; border: 1px solid rgba(226,184,105,.5); border-radius: 999px; color: var(--gold-bright); background: rgba(7,8,9,.8); font-size: clamp(.65rem,1.3vh,.9rem); font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
-.setup-canvas { display: flex; flex-direction: column; place-items: initial; justify-content: space-between; padding: 6cqw; background: #07090a; }
-.setup-canvas::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .18; background-image: linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px); background-size: 5cqw 5cqw; mask-image: linear-gradient(to bottom,black,transparent 78%); }
-.setup-orb { position: absolute; z-index: -1; border-radius: 50%; }
-.setup-orb-one { width: 70cqw; height: 70cqw; right: -20cqw; top: 2cqh; background: radial-gradient(circle at 35% 35%,rgba(226,184,105,.38),rgba(105,68,22,.05) 68%,transparent 72%); }
-.setup-orb-two { width: 50cqw; height: 50cqw; left: -20cqw; bottom: 8cqh; background: radial-gradient(circle,rgba(81,96,110,.25),transparent 70%); }
-.setup-content { width: 100%; margin: auto; }
-.setup-kicker { display: inline-flex; align-items: center; gap: 1.4cqw; padding: 1.3cqw 2cqw; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.035); color: rgba(246,243,237,.72); font-size: 1.8cqw; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
-.setup-content h1 { margin: 4cqw 0 3cqw; font: 400 11cqw/.95 Georgia,serif; letter-spacing: -.05em; text-wrap: balance; }
-.setup-content > p { margin: 0; color: rgba(246,243,237,.58); font-size: 3cqw; line-height: 1.5; }
-.setup-route { margin-top: 6cqw; padding: 2.4cqw 3cqw; display: flex; align-items: center; justify-content: space-between; gap: 3cqw; border: 1px solid rgba(226,184,105,.28); border-radius: 2cqw; background: linear-gradient(100deg,rgba(226,184,105,.12),rgba(255,255,255,.025)); }
-.setup-route span { color: var(--muted); font-size: 1.9cqw; text-transform: uppercase; letter-spacing: .11em; }
-.setup-route strong { color: var(--gold-bright); font: 400 4.4cqw Georgia,serif; }
-.setup-footer { display: flex; justify-content: space-between; color: #666b6e; font-size: 1.6cqw; letter-spacing: .12em; text-transform: uppercase; }
 
 /* Admin
    Spacing scale: 4 / 8 / 12 / 16 / 24 / 32. Radii: 6 (controls), 10 (cards). */

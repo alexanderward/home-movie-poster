@@ -6,8 +6,13 @@ from django.http import Http404, HttpRequest, HttpResponse, HttpResponseBase
 
 
 def client(request: HttpRequest) -> HttpResponseBase:
-    del request
     index = settings.BASE_DIR / "apps" / "client" / "dist" / "index.html"
+    if request.method == "HEAD" and request.path_info == "/display":
+        # The installed TV launcher checks the page from its local app origin.
+        return HttpResponse(
+            status=200 if index.is_file() else 503,
+            headers={"Access-Control-Allow-Origin": "*", "Cache-Control": "no-store"},
+        )
     if index.exists():
         return HttpResponse(index.read_bytes(), content_type="text/html")
     return HttpResponse(

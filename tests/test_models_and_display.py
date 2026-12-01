@@ -67,7 +67,7 @@ def test_display_priority_playback_schedule_rotation(monkeypatch):
     state = display_state()
     assert state.mode == "now_playing"
     assert state.playback_status == "paused"
-    assert state.headline == "Paused"
+    assert state.headline == "Intermission"
     PlaybackSnapshot.objects.filter(pk=1).update(play_status="playing")
     assert display_state().headline == "Now Playing"
 

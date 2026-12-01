@@ -4,12 +4,14 @@ The route `/display` renders a virtual canvas. At 90° and 270° the virtual wid
 
 The display polls the small state endpoint once per second. Playback position advances locally only during `playing` and corrects against each monitor observation.
 
-Idle rotation defaults to 60 seconds and shows only the active [collection](collections.md); items without an image are skipped. The resolver uses a deterministic shuffle bag so images do not repeat before the collection is exhausted. With no active collection, or an empty one, the TV shows setup guidance.
+If a poll fails or takes more than five seconds, the TV shows **Server offline** in its last known rotation. It returns to the current display automatically when a poll succeeds.
+
+Idle rotation defaults to 60 seconds and shows only the active [collection](collections.md); items without an image are skipped. The resolver uses a deterministic shuffle bag so images do not repeat before the collection is exhausted. With no active collection, or an empty one, the TV shows a clock: the weekday in the marquee and the time and date on an art deco card in the poster frame. The card drifts a few pixels over fifteen minutes so a long idle stretch cannot burn in a static image.
 
 ## What the TV shows
 
 Automatically, in priority order: what the player is playing (or paused on), then the next
-movie night, then the active collection's slideshow, then setup guidance.
+movie night, then the active collection's slideshow, then the clock. While the player is paused the marquee reads **Intermission**.
 
 ## Forcing the TV
 

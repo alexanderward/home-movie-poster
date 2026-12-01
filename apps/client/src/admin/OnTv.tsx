@@ -17,7 +17,7 @@ const NOW_LABELS: Record<DisplayOverrideView['now']['mode'], string> = {
   scheduled: 'Movie night',
   rotation: 'Slideshow',
   pinned: 'Pinned poster',
-  setup: 'Setup screen',
+  setup: 'Clock',
 };
 
 /**

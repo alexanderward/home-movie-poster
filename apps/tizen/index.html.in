@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frame</title>
+    <style>
+      body {
+        background: #000;
+        color: #f6f3ed;
+        display: grid;
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        place-items: center;
+        text-align: center;
+      }
+      h1 { font-size: clamp(2.5rem, 5vmin, 6rem); font-weight: 500; letter-spacing: .08em; margin: 0; }
+      p { color: #96999c; font-size: clamp(1rem, 2.4vmin, 1.75rem); margin: .85em 0 0; }
+      a { color: inherit; }
+      a:focus { outline: 2px solid #c9a45d; outline-offset: 8px; }
+    </style>
+    <script src="launcher.js" defer></script>
+  </head>
+  <body>
+    <main role="status" data-display-url="@DISPLAY_URL@">
+      <h1>Connecting to Frame…</h1>
+      <p hidden>Trying to reconnect…</p>
+      <noscript><a href="@DISPLAY_URL@">Open Frame</a></noscript>
+    </main>
+  </body>
+</html>

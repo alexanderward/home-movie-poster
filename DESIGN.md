@@ -20,7 +20,7 @@ type, restrained gold accents, and generous negative space around unmodified pos
 - Never repeat what the poster or the other band already says. The poster carries the title, so
   neither band shows it.
 - The top band says *when*: the headline, widely letter-spaced between two gold hairlines, with a
-  pulsing red dot while a movie is playing ("Paused" replaces "Now Playing" while paused). During a
+  pulsing red dot while a movie is playing ("Intermission" replaces "Now Playing" while paused). During a
   slideshow it shows the collection's TV headline (its name by default), or nothing if the
   collection hides it.
 - The bottom band adds only what's missing. For a scheduled night it shows the date (none for

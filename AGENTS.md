@@ -21,5 +21,6 @@ This file is a table of contents, not a duplicate source of project guidance. Fo
 - Keep documentation updated with behavior, architecture, and workflow changes.
 - Never commit credentials, tokens, private media, or machine-local agent settings.
 - Prefer small, reviewable changes and run the relevant checks before handoff.
+- Before handing off edits, follow the [local Docker handoff](docs/agents/README.md#local-docker-handoff).
 - Do not invent product requirements or select a technology stack without recording the decision.
 

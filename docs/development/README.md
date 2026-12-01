@@ -5,3 +5,4 @@
 - [Environment](environment.md)
 - [Testing](testing.md)
 - [Raspberry Pi and LG deployment](deployment.md)
+- [Samsung TV app installation](samsung-tv.md)

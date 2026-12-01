@@ -7,7 +7,9 @@ from pathlib import Path
 from threading import Thread
 
 import pytest
-from playwright.sync_api import Route, sync_playwright
+from playwright.sync_api import Route, expect, sync_playwright
+
+from scripts import prepare_tizen
 
 pytestmark = pytest.mark.browser
 ROOT = Path(__file__).resolve().parents[1]
@@ -97,6 +99,104 @@ def test_display_viewports_and_poster_containment(preview_server, viewport, rota
         canvas = page.locator(".display-canvas").evaluate("node => node.clientWidth")
         poster = page.locator(".poster-frame img").evaluate("node => node.clientWidth")
         assert poster == canvas
+        browser.close()
+
+
+@pytest.mark.parametrize(
+    ("viewport", "rotation"),
+    [({"width": 1080, "height": 1920}, 0), ({"width": 1920, "height": 1080}, 90)],
+)
+def test_idle_display_shows_a_clock_in_the_poster_frame(preview_server, viewport, rotation):
+    del preview_server
+    idle = {
+        **display_state(rotation),
+        "mode": "setup",
+        "headline": "Frame",
+        "title": "",
+        "poster_url": None,
+        "playback_status": None,
+        "position_seconds": None,
+        "duration_seconds": None,
+        "observed_at": None,
+    }
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page(viewport=viewport, locale="en-US", timezone_id="UTC")
+        page.clock.set_fixed_time("2026-11-30T19:30:00Z")
+        page.route("**/api/display", lambda route: route.fulfill(json=idle))
+        page.goto(f"{BASE}/display")
+        expect(page.get_by_role("heading", name="Monday")).to_be_visible()
+        expect(page.locator(".clock-time")).to_have_text("7:30PM")
+        expect(page.locator(".clock-date")).to_have_text("November 30")
+        # Nothing about the admin or the server leaks onto the wall.
+        assert page.get_by_text("admin", exact=False).count() == 0
+        # The card takes the poster's place: full canvas width, 2:3.
+        canvas = page.locator(".display-canvas").evaluate("node => node.clientWidth")
+        card = page.locator(".clock-card").evaluate(
+            "node => [node.clientWidth, node.clientHeight]"
+        )
+        assert card[0] == canvas
+        assert abs(card[1] - card[0] * 1.5) <= 1
+        browser.close()
+
+
+def test_display_recovers_from_offline_and_timed_out_polls(preview_server):
+    del preview_server
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page(viewport={"width": 1920, "height": 1080})
+        connection = "offline"
+
+        def handler(route: Route):
+            if connection == "offline":
+                route.abort("connectionrefused")
+            elif connection == "online":
+                route.fulfill(json=display_state(90))
+            elif connection == "recovered":
+                route.fulfill(
+                    json={**display_state(90), "mode": "rotation", "headline": "Gallery"}
+                )
+            # Leave the request pending to simulate a server that accepts but never responds.
+
+        page.route("**/api/display", handler)
+        page.goto(f"{BASE}/display")
+        offline = page.get_by_role("heading", name="Server offline")
+        expect(offline).to_be_visible()
+
+        connection = "online"
+        expect(page.get_by_role("heading", name="Now Playing")).to_be_visible()
+        expect(page.get_by_role("progressbar")).to_be_visible()
+
+        connection = "stalled"
+        expect(offline).to_be_visible(timeout=8000)
+        expect(page.locator(".rotation-90").get_by_role("status")).to_be_visible()
+        expect(page.locator(".poster-frame img")).to_have_count(0)
+        expect(page.get_by_role("progressbar")).to_have_count(0)
+
+        connection = "recovered"
+        expect(page.get_by_role("heading", name="Gallery")).to_be_visible()
+        expect(offline).to_have_count(0)
+        browser.close()
+
+
+def test_tizen_launcher_waits_for_the_display(live_server, settings, tmp_path, monkeypatch):
+    settings.BASE_DIR = tmp_path
+    output = tmp_path / "launcher"
+    monkeypatch.setattr(prepare_tizen, "OUTPUT", output)
+    monkeypatch.setattr("sys.argv", ["prepare_tizen.py", live_server.url])
+    prepare_tizen.main()
+
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page()
+        page.goto((output / "index.html").as_uri())
+        expect(page.get_by_role("heading", name="Server offline")).to_be_visible()
+
+        index = tmp_path / "apps" / "client" / "dist" / "index.html"
+        index.parent.mkdir(parents=True)
+        index.write_text("<h1>Frame display</h1>", encoding="utf-8")
+        expect(page).to_have_url(f"{live_server.url}/display")
+        expect(page.get_by_role("heading", name="Frame display")).to_be_visible()
         browser.close()
 
 
