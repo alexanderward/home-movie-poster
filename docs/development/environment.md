@@ -13,6 +13,6 @@ Copy `.env.example` to `.env`. The real file is ignored.
 | `KALEIDESCAPE_MANUAL_HOST` | Optional direct Strato address when multicast discovery is unavailable. |
 | `LOG_LEVEL` | Python log threshold. |
 | `LOG_JSON` | Set to `1` for JSON logs. |
-| `WEB_PORT` | LAN-facing Django port, default 8000. |
+| `WEB_PORT` | HTTP port published to the LAN by Docker Compose, default 80. |
 
 Do not commit `.env`, media, database data, Kaleidescape addresses, cached posters, or logs.

@@ -6,7 +6,7 @@ read-only Strato discovery and playback observation.
 
 ```text
 LG / phone browser
-        |
+        | HTTP :80 (host)
     Django :8000  -------- TMDB search and selected metadata
      /        \
 React bundle  SQLite + selected poster files

@@ -13,7 +13,7 @@ Strato playback. The application never imports or mirrors the Kaleidescape libra
 make start
 ```
 
-Open <http://localhost:8000/display> for the display and <http://localhost:8000/admin> for the
+Open <http://localhost/display> for the display and <http://localhost/admin> for the
 phone-friendly admin page. On Windows, run `make monitor` natively when Docker Desktop cannot expose
 LAN multicast traffic to the monitor container.
 

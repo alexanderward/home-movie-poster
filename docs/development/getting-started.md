@@ -15,9 +15,30 @@ No development container is used.
 2. Change `DJANGO_SECRET_KEY` and add a `TMDB_READ_TOKEN` before deploying.
 3. Run `make setup`.
 4. Run `make start` for the complete Docker stack.
-5. Open `http://localhost:8000/admin` on a phone-sized browser and `http://localhost:8000/display` for the television.
+5. Open `http://localhost/admin` on a phone-sized browser and `http://localhost/display` for the television.
 
 On Windows, set `KALEIDESCAPE_MANUAL_HOST` when Docker Desktop cannot receive multicast discovery. For fully native development, run `make web`, `make client`, and `make monitor` together so they share the local SQLite and media paths from `.env`.
+
+## Start Frame automatically on Windows
+
+Open Docker Desktop once in your Windows account to finish its initial setup and confirm it is
+using Linux containers. Prepare `.env` as above and make sure GNU Make for Windows is on `PATH`.
+From an administrator PowerShell window in the repository root, register the startup task:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\start-on-windows.ps1 -Install
+```
+
+When you sign in after a reboot, the task runs under the Windows account that registered it. It
+launches Docker Desktop if needed, waits up to five minutes for its Linux engine to answer, then
+runs `make start` from this checkout. The task remains active while `make start` is running.
+The task follows your Windows account if you rename the PC. If you configured Windows automatic
+sign-in, also update its computer name before restarting.
+
+Run the script without `-Install` to start Frame immediately and see the Make output. Use
+`-MakePath` to specify a Windows `make.exe` outside `PATH`, or `-TimeoutSeconds` to change the
+Docker wait. The latest startup status is in `.data/windows-startup.log`. You can remove the task
+with `Unregister-ScheduledTask -TaskName 'Frame - Start at sign-in'`.
 
 ## Development split
 

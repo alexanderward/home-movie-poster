@@ -34,7 +34,7 @@ services:
       - >-
         python -m apps.cli.main manage migrate --noinput &&
         exec python -m apps.cli.main web --host 0.0.0.0 --port 8000 --no-reload
-    ports: ["${WEB_PORT:-8000}:8000"]
+    ports: ["${WEB_PORT:-80}:8000"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=2)"]
       interval: 5s
